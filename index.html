@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ULTIMATE HAIR & BEAUTY | Premium Unisex Salon in Khardaha</title>
+  <meta name="description" content="Ultimate Hair & Beauty Unisex Salon in Khardaha, Kolkata. We offer premium haircuts, L'Oreal rebonding, spa treatments, and expert bridal makeup. Book your appointment today!" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <meta name="theme-color" content="#2A110F" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Ivory Base */
+      --bg:#fdfcf8;
+      --bg-soft:#f3efeb;
+      --paper:rgba(253,252,248,.85);
+      --paper-solid:#fdfcf8;
+      
+      /* Reddish Brown for text and lines */
+      --ink:#3b1c1a;
+      --muted:#734f4a;
+      --line:rgba(59,28,26,.10);
+      --line-strong:rgba(59,28,26,.25);
+      
+      /* Crimson Accents */
+      --crimson:#a6192e;
+      --crimson-light:#d63045;
+      
+      /* Soft tinted backgrounds */
+      --champagne:#eadedc;
+      --blush:#f5e8e6;
+      
+      /* Shadows & Layout */
+      --shadow:0 28px 70px rgba(166,25,46,.06);
+      --shadow-soft:0 18px 42px rgba(0,0,0,.05);
+      --radius-xl:34px;
+      --radius-lg:26px;
+      --radius-md:18px;
+      --container:min(1180px, calc(100vw - 28px));
+      --ease:cubic-bezier(.22,1,.36,1);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(166,25,46,.08), transparent 24%),
+        radial-gradient(circle at 100% 16%, rgba(59,28,26,.05), transparent 20%),
+        linear-gradient(180deg,#fdfcf8 0%, #f5e8e6 45%, #fdfcf8 100%);
+      overflow-x:hidden;
+      padding-bottom:112px;
+    }
+    body.menu-open{overflow:hidden}
+    img{display:block;max-width:100%;width:100%}
+    a{text-decoration:none;color:inherit; -webkit-tap-highlight-color: transparent;}
+    button{font:inherit; -webkit-tap-highlight-color: transparent; border:none; outline:none; background:none; cursor:pointer;}
+    
+    .page-glow,.page-glow::before,.page-glow::after{position:fixed;inset:0;pointer-events:none;z-index:-1}
+    .page-glow::before,.page-glow::after{content:"";filter:blur(44px);opacity:.6}
+    .page-glow::before{background:radial-gradient(circle at 12% 10%, rgba(166,25,46,.12), transparent 22%), radial-gradient(circle at 88% 18%, rgba(59,28,26,.05), transparent 16%)}
+    .page-glow::after{background:radial-gradient(circle at 84% 80%, rgba(166,25,46,.08), transparent 20%), radial-gradient(circle at 8% 74%, rgba(0,0,0,.04), transparent 16%)}
+
+    .site-shell{width:var(--container);margin:0 auto;position:relative}
+
+    /* Promo Ticker / Scroller */
+    .promo-scroller {
+      background: #2a110f;
+      color: #fdfcf8;
+      padding: 10px 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 100;
+      display: flex;
+      white-space: nowrap;
+      border-bottom: 1px solid rgba(253,252,248,.15);
+    }
+    .promo-track {
+      display: inline-flex;
+      animation: scrollPromo 30s linear infinite;
+    }
+    .promo-track span {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 0 30px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 30px;
+    }
+    .promo-track span::after {
+      content: "✦";
+      color: var(--crimson-light);
+      font-size: 0.8rem;
+    }
+    @keyframes scrollPromo {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); } 
+    }
+
+    /* Preloader */
+    .preloader{
+      position:fixed;inset:0;z-index:200;background:linear-gradient(180deg,#2a110f 0%, #3b1c1a 100%);
+      color:#fdfcf8;display:grid;place-items:center;transition:opacity .75s var(--ease), visibility .75s var(--ease)
+    }
+    .preloader.hidden{opacity:0;visibility:hidden}
+    .loader-card{display:grid;gap:16px;justify-items:center;text-align:center;padding:24px}
+    .loader-title{font-family:"Cormorant Garamond",serif;font-size:3.5rem;line-height:.95;letter-spacing:.16em;text-transform:uppercase;color:var(--crimson-light);}
+    .loader-sub{font-size:.76rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(253,252,248,.65)}
+    .loader-line{width:min(220px,60vw);height:2px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:12px;}
+    .loader-line span{display:block;height:100%;width:40%;background:linear-gradient(90deg, transparent, rgba(253,252,248,.95), transparent);animation:loaderSweep 1.25s linear infinite}
+
+    /* Topbar */
+    .topbar{
+      position:sticky;top:14px;z-index:90;width:var(--container);margin:14px auto 0;
+      background:rgba(253,252,248,.85);backdrop-filter:blur(20px);border:1px solid var(--line);
+      border-radius:999px;box-shadow:var(--shadow-soft)
+    }
+    .topbar-inner{min-height:74px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:10px 24px}
+    .brand{display:inline-flex;align-items:center;gap:12px;min-width:0}
+    .brand-wordmark{display:grid;gap:2px;min-width:0}
+    .brand-name{font-family:"Cormorant Garamond",serif;font-size:1.8rem;font-weight:700;line-height:.88;letter-spacing:.12em;text-transform:uppercase;color:var(--crimson);}
+    .brand-tag{font-size:.60rem;letter-spacing:.20em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+    
+    .desktop-nav,.top-actions{display:flex;align-items:center;gap:8px}
+    .desktop-nav{justify-content:center;flex-wrap:wrap}
+    .desktop-nav a{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);padding:11px 14px;border-radius:999px;transition:background .35s var(--ease), color .35s var(--ease), transform .35s var(--ease); font-weight:500;}
+    .desktop-nav a:hover{background:rgba(59,28,26,.06);color:var(--crimson);transform:translateY(-1px)}
+    .menu-toggle{display:none}
+
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 22px;border-radius:999px;border:1px solid transparent;transition:transform .4s var(--ease), box-shadow .4s var(--ease), background .4s var(--ease), border-color .4s var(--ease); cursor:pointer; font-size:0.85rem; letter-spacing:0.05em; font-weight:600;}
+    .btn:hover, .btn:active{transform:translateY(-2px)}
+    .btn:active{transform:scale(0.98)} 
+    .btn-dark{background:#2a110f;color:#fdfcf8;box-shadow:0 16px 34px rgba(42,17,15,.20)}
+    .btn-soft{background:rgba(255,255,255,.66);border-color:var(--line);color:var(--ink)}
+    .btn-crimson{background:linear-gradient(135deg,var(--crimson) 0%, var(--crimson-light) 100%);color:#fdfcf8;box-shadow:0 18px 36px rgba(166,25,46,.25);font-weight:700}
+
+    /* Hero */
+    .hero{padding:22px 0 18px}
+    .hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:20px;align-items:stretch;min-height:calc(100vh - 170px)}
+    .panel{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:34px;overflow:hidden}
+    .hero-copy{padding:clamp(28px,4vw,50px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;position:relative}
+    .hero-copy::after{content:"";position:absolute;right:-60px;bottom:-70px;width:220px;height:220px;background:radial-gradient(circle, rgba(166,25,46,.12), transparent 70%);pointer-events:none}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--crimson);font-weight:600;}
+    .eyebrow::before{content:"";width:38px;height:1px;background:var(--crimson)}
+    .hero-title{font-family:"Cormorant Garamond",serif;font-size:clamp(3.8rem,8vw,6.2rem);line-height:.88;letter-spacing:-.045em;font-weight:600;max-width:10.4ch;margin:0}
+    .hero-title span{display:block;color:var(--muted);font-style:italic;font-weight:500;font-size:clamp(2.8rem,6vw,4.5rem)}
+    .hero-text{max-width:60ch;font-size:1.04rem;line-height:1.85;color:var(--muted)}
+    .hero-text strong{color:var(--ink)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+    .hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+    .meta-item{display:grid;gap:6px}
+    .meta-item strong{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:600}
+    .meta-item span{color:var(--muted);font-size:.93rem;line-height:1.65}
+
+    .hero-media{position:relative;min-height:100%;background:#2a110f;color:#fdfcf8;overflow:hidden}
+    .hero-media::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(42,17,15,.15) 0%, rgba(42,17,15,.50) 100%);z-index:1}
+    .hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .hero-overlay{position:relative;z-index:2;min-height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:24px}
+    .hero-card{max-width:360px;padding:16px 18px;border-radius:22px;background:rgba(253,252,248,.10);backdrop-filter:blur(14px);border:1px solid rgba(253,252,248,.16);box-shadow:0 18px 36px rgba(0,0,0,.18)}
+    .kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(253,252,248,.80);margin-bottom:8px}
+    .hero-card p{margin:0;line-height:1.7;color:rgba(253,252,248,.96)}
+    .hero-badges{display:flex;flex-wrap:wrap;gap:10px}
+    .hero-badge{padding:11px 15px;border-radius:999px;background:rgba(253,252,248,.10);backdrop-filter:blur(12px);border:1px solid rgba(253,252,248,.14);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase}
+
+    /* General Section */
+    .section{padding:40px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 24px}
+    .section-title{font-family:"Cormorant Garamond",serif;font-size:clamp(2.4rem,5vw,4rem);line-height:.94;letter-spacing:-.03em;margin:0}
+    .section-title span{color:var(--muted);font-style:italic;font-weight:500}
+    .section-note{max-width:560px;color:var(--muted);line-height:1.8;margin:0}
+
+    /* Media Grid */
+    .media-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}
+    .media-hero{position:relative;min-height:640px;background:#2a110f;border-radius:30px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+    .media-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .media-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(42,17,15,.10), rgba(42,17,15,.55))}
+    .media-copy{position:absolute;left:22px;bottom:22px;z-index:1;max-width:420px;padding:18px;background:rgba(253,252,248,.15);border:1px solid rgba(253,252,248,.20);border-radius:22px;backdrop-filter:blur(14px);color:#fdfcf8}
+    .media-copy h3{font-family:"Cormorant Garamond",serif;font-size:2.2rem;line-height:.95;margin:0 0 10px}
+    .media-copy p{margin:0;line-height:1.75;color:rgba(253,252,248,.90)}
+    .media-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .media-card{position:relative;aspect-ratio:.78/1;border-radius:26px;overflow:hidden;background:#2a110f;border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+    .media-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .media-label{position:absolute;left:14px;bottom:14px;padding:10px 14px;border-radius:999px;background:rgba(42,17,15,.7);border:1px solid rgba(253,252,248,.20);color:#fdfcf8;backdrop-filter:blur(12px);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+
+    /* Statements (Fixed Image Layout) */
+    .statement-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:18px;align-items:stretch}
+    .statement-photo{display:flex; background:#2a110f;border-radius:30px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow); min-height: 400px;}
+    .statement-photo img{width:100%; height:100%; object-fit:cover; flex:1;}
+    .statement-copy{padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow-soft);display:grid;gap:18px;align-content:center}
+    .quote{font-family:"Cormorant Garamond",serif;font-size:clamp(2.5rem,5vw,4.5rem);line-height:.92;letter-spacing:-.04em;margin:0}
+    .statement-copy p{color:var(--muted);line-height:1.85;font-size:1.01rem;margin:0}
+    .mini-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .mini-point{padding:16px;background:var(--blush);border:1px solid var(--line);border-radius:20px}
+    .mini-point strong{display:block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px; color:var(--ink);}
+    .mini-point span{color:var(--muted);line-height:1.65;font-size:.94rem}
+
+    /* Services */
+    .services-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+    .service-card{grid-column:span 6;padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow-soft);position:relative;overflow:hidden}
+    .service-card::before{content:"";position:absolute;top:-60px;right:-60px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle, rgba(166,25,46,.08), transparent 68%); pointer-events:none;}
+    .service-icon{width:44px;height:44px;border-radius:999px;background:linear-gradient(135deg, rgba(166,25,46,.15), rgba(59,28,26,.04));border:1px solid var(--line);display:grid;place-items:center;margin-bottom:14px;color:var(--crimson);font-size:1.2rem;}
+    .service-card h3{font-family:"Cormorant Garamond",serif;font-size:2rem;line-height:1;margin:0 0 10px}
+    .service-card p{color:var(--muted);line-height:1.75;font-size:.98rem;margin:0}
+    .service-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .chip{padding:9px 12px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--line);font-size:.72rem;letter-spacing:.10em;text-transform:uppercase;color:var(--ink);font-weight:600;}
+
+    /* Premium Pricing */
+    .pricing-grid{display:grid;grid-template-columns:repeat(2, 1fr);gap:18px;}
+    .price-card{padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;justify-content:center; transition:transform 0.3s ease, box-shadow 0.3s ease;}
+    .price-card:hover{transform:translateY(-3px); box-shadow:var(--shadow);}
+    .price-header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px dashed var(--line-strong);padding-bottom:12px;margin-bottom:16px;}
+    .price-title{font-family:"Cormorant Garamond",serif;font-size:1.8rem;font-weight:600;margin:0; color:var(--ink);}
+    .price-amount{font-size:1.3rem;font-weight:700;color:var(--crimson); white-space:nowrap; margin-left:15px;}
+    .price-card p{margin:0;color:var(--muted);line-height:1.7;font-size:.95rem;}
+
+    /* Comparison Slider */
+    .comparison-wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:18px;align-items:stretch}
+    .comparison-card,.comparison-copy{background:var(--paper);border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow-soft)}
+    .comparison-card{padding:20px}
+    .comparison{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:#2a110f;--reveal:50%}
+    .comparison img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;}
+    .comparison .before{clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}
+    .comparison-line{position:absolute;top:0;bottom:0;left:var(--reveal);width:2px;background:rgba(253,252,248,.92);transform:translateX(-50%);pointer-events:none;}
+    .comparison-handle{position:absolute;left:var(--reveal);top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:rgba(253,252,248,.14);border:1px solid rgba(253,252,248,.30);backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(0,0,0,.20);pointer-events:none;}
+    .label-tag{position:absolute;top:16px;padding:10px 14px;border-radius:999px;background:rgba(42,17,15,.65);color:#fdfcf8;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(253,252,248,.18)}
+    .label-before{left:16px}
+    .label-after{right:16px}
+    .comparison-copy{padding:28px;display:grid;align-content:center;gap:18px}
+    .comparison-copy p{margin:0;color:var(--muted);line-height:1.82}
+
+    /* Reviews Section */
+    .reviews-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:16px;}
+    .review-card{padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-soft);}
+    .stars{color:var(--crimson);font-size:1.2rem;letter-spacing:2px;margin-bottom:12px;}
+    .review-card p{margin:0 0 16px;font-style:italic;color:var(--muted);line-height:1.7;}
+    .review-author{font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);}
+
+    /* Contact & Locations */
+    .owner-grid,.location-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:18px}
+    .owner-card,.location-card,.contact-card{background:var(--paper);border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow-soft)}
+    .owner-card,.contact-card,.location-card{padding:28px}
+    .owner-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+    .owner-avatar{width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg, rgba(166,25,46,.15), rgba(59,28,26,.05));display:grid;place-items:center;border:1px solid var(--line)}
+    .owner-avatar svg{width:38px;height:38px;color:var(--crimson)}
+    .owner-name{font-family:"Cormorant Garamond",serif;font-size:2.15rem;line-height:.9;margin:0}
+    .owner-role{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+    .owner-card p,.contact-card p,.location-card p{color:var(--muted);line-height:1.82;margin:0}
+    .social-row{display:flex;flex-wrap:wrap;gap:12px}
+    .social-link{display:inline-flex;align-items:center;justify-content:center; gap:10px;padding:13px 20px;border-radius:999px;background:#2a110f;color:#fdfcf8;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;transition: transform 0.3s ease;}
+    .social-link:active {transform: scale(0.96);}
+    .social-link.crimson{background:linear-gradient(135deg,var(--crimson) 0%, var(--crimson-light) 100%);color:#fdfcf8;font-weight:700;border:none}
+
+    .quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+    .quick-actions a{min-height:74px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 16px 36px rgba(0,0,0,.08);transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
+    .quick-actions a:hover{transform:translateY(-3px)}
+    .quick-actions a:active{transform:scale(0.96)}
+    .action-call{background:linear-gradient(135deg,var(--crimson) 0%, var(--crimson-light) 100%);color:#fdfcf8}
+    .action-wa{background:#2a110f;color:#fdfcf8}
+    .contact-list{display:grid;gap:12px}
+    .contact-line{padding:14px 16px;border-radius:18px;background:var(--blush);border:1px solid var(--line);color:var(--muted);line-height:1.68}
+    .contact-line strong{display:block;color:var(--ink);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+
+    /* Working Google Map Embed */
+    .map-frame{border-radius:28px;overflow:hidden;min-height:420px;border:1px solid var(--line);box-shadow:var(--shadow-soft);background:#e8e2d5;margin-top:18px}
+    .map-frame iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(0.3) contrast(1.1) sepia(0.1)}
+
+    .footer{padding:30px 0 20px}
+    .footer-card{padding:28px 30px;border-radius:26px;background:#2a110f;color:#fdfcf8;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .footer-brand{display:flex;align-items:center;gap:12px}
+    .footer small{color:rgba(253,252,248,.64);font-size:.84rem; display:block; margin-top:8px;}
+
+    /* Floating Dock - Touch optimized */
+    .floating-dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:95;background:rgba(42,17,15,.90);backdrop-filter:blur(18px);border:1px solid rgba(253,252,248,.12);border-radius:999px;box-shadow:0 22px 42px rgba(0,0,0,.35);padding:8px;display:flex;gap:8px;max-width:calc(100vw - 18px)}
+    .dock-btn{min-height:52px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center; gap:10px;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease); -webkit-user-select: none; user-select: none;}
+    .dock-btn:hover{transform:translateY(-2px)}
+    .dock-btn:active{transform:scale(0.96)}
+    .dock-btn.call{background:linear-gradient(135deg,var(--crimson), var(--crimson-light));color:#fdfcf8;font-weight:800}
+    .dock-btn.wa{background:#fdfcf8;color:#2a110f;font-weight:800}
+
+    /* Mobile Menu */
+    .mobile-menu{position:fixed;inset:0;z-index:99;background:rgba(42,17,15,.65);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .35s var(--ease), visibility .35s var(--ease)}
+    .mobile-menu.open{opacity:1;visibility:visible}
+    .mobile-sheet{position:absolute;right:12px;left:12px;top:82px;background:rgba(253,252,248,.98);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:18px;transform:translateY(-12px);transition:transform .35s var(--ease)}
+    .mobile-menu.open .mobile-sheet{transform:translateY(0)}
+    .mobile-links{display:grid;gap:8px}
+    .mobile-links a{padding:16px;border-radius:18px;background:var(--bg-soft);font-size:.85rem;letter-spacing:.20em;text-transform:uppercase;color:var(--ink); font-weight:600; text-align:center;}
+    .mobile-links a:active{background:var(--blush); transform:scale(0.98);}
+
+    .reveal{opacity:0;transform:translateY(28px) scale(.992);transition:opacity .95s var(--ease), transform .95s var(--ease), filter .95s var(--ease);filter:blur(6px)}
+    .reveal.in{opacity:1;transform:none;filter:none}
+
+    @media (max-width: 1120px){
+      .hero-grid,.media-grid,.statement-grid,.comparison-wrap,.owner-grid,.location-grid{grid-template-columns:1fr}
+      .media-hero{min-height:560px}
+      .service-card,.price-card{grid-column:span 12}
+      .pricing-grid{grid-template-columns:1fr;}
+    }
+    
+    @media (max-width: 860px){
+      body{padding-bottom:122px}
+      .desktop-nav,.top-actions .btn-soft,.top-actions .btn-crimson{display:none}
+      .topbar-inner{grid-template-columns:1fr auto; padding:10px 14px;}
+      .menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:rgba(253,252,248,.76); cursor:pointer;}
+      .menu-toggle:active{transform:scale(0.95);}
+      .brand-name{font-size:1.45rem}
+      .brand-tag{font-size:.55rem;letter-spacing:.18em}
+      .hero{padding-top:18px}
+      .hero-copy,.comparison-copy,.statement-copy,.owner-card,.contact-card,.location-card{padding:22px}
+      .hero-title{font-size:clamp(3rem,14vw,5rem)}
+      .hero-media{min-height:60svh}
+      .hero-overlay{padding:18px}
+      .hero-meta,.mini-points,.quick-actions,.media-side{grid-template-columns:1fr}
+      .reviews-grid{grid-template-columns:1fr;}
+      .section-head{display:grid;gap:12px; margin-bottom: 20px;}
+      .floating-dock{width:calc(100vw - 18px);justify-content:center}
+      .dock-btn{flex:1; padding:0 12px; font-size:.68rem;}
+      .statement-photo { min-height: 280px; aspect-ratio: 4/3; }
+      .promo-track span { padding: 0 15px; font-size: 0.6rem; gap: 15px;}
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      .reveal,.btn,.desktop-nav a,.dock-btn,.loader-line span{transition:none !important;animation:none !important}
+      .promo-track{animation:none;}
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="promo-scroller">
+    <div class="promo-track">
+      <span>Flat 20% Off on L'Oreal Rebonding & Keratin</span>
+      <span>Book Your Bridal Package Today</span>
+      <span>Flat 20% Off on L'Oreal Rebonding & Keratin</span>
+      <span>Book Your Bridal Package Today</span>
+      <span>Flat 20% Off on L'Oreal Rebonding & Keratin</span>
+      <span>Book Your Bridal Package Today</span>
+      <span>Flat 20% Off on L'Oreal Rebonding & Keratin</span>
+      <span>Book Your Bridal Package Today</span>
+    </div>
+  </div>
+
+  <div class="page-glow"></div>
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="loader-card">
+      <div class="loader-title">ULTIMATE</div>
+      <div class="loader-sub">Hair & Beauty Unisex Salon</div>
+      <div class="loader-line"><span></span></div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" aria-label="ULTIMATE home">
+        <span class="brand-wordmark">
+          <span class="brand-name">ULTIMATE</span>
+          <span class="brand-tag">Hair & Beauty Unisex Salon</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Packages</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+
+      <div class="top-actions">
+        <a class="btn btn-crimson" href="https://wa.me/918240052690" target="_blank" rel="noopener">WhatsApp Us</a>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-sheet">
+      <div class="mobile-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Packages</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit Us</a>
+        <a href="tel:+918240052690">Call Now</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="site-shell" id="home">
+    <section class="hero">
+      <div class="hero-grid">
+        <article class="panel hero-copy reveal">
+          <div>
+            <div class="eyebrow">Khardaha · Kolkata</div>
+            <h1 class="hero-title">ULTIMATE <span>Hair & Beauty</span></h1>
+            <p class="hero-text">
+              Step into Khardaha's premier <strong>unisex salon and spa</strong>. Experience expert styling, advanced skin care, and flawless bridal makeup tailored entirely to your aesthetic. 
+              We utilize top-tier brands like L'Oreal to guarantee exceptional results.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-dark" href="https://wa.me/918240052690" target="_blank" rel="noopener">Book on WhatsApp</a>
+              <a class="btn btn-crimson" href="tel:+918240052690">Call Now</a>
+              <a class="btn btn-soft" href="#pricing">View Packages</a>
+            </div>
+          </div>
+
+          <div class="hero-meta">
+            <div class="meta-item">
+              <strong>Hair Styling</strong>
+              <span>Creative cuts, L'Oreal rebonding, and premium treatments.</span>
+            </div>
+            <div class="meta-item">
+              <strong>Skin & Spa</strong>
+              <span>Relaxing facials, gold facials, and luxurious body care.</span>
+            </div>
+            <div class="meta-item">
+              <strong>Unisex Care</strong>
+              <span>Dedicated grooming and styling services for both men and women.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel hero-media reveal">
+          <img class="hero-image" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80" alt="Beautiful salon interior and styling" />
+          <div class="hero-overlay">
+            <div class="hero-card">
+              <div class="kicker">Visit Us</div>
+              <p>130, Jelea Para More, Barrackpore Trunk Rd, Khardaha, Kolkata 700117</p>
+            </div>
+            <div>
+              <div class="hero-badges">
+                <span class="hero-badge">L'Oreal Rebonding</span>
+                <span class="hero-badge">Bridal Makeup</span>
+                <span class="hero-badge">Spa Services</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="media">
+      <div class="section-head reveal">
+        <h2 class="section-title">Luxury Styling, <span>Visible Results.</span></h2>
+        <p class="section-note">From precision haircuts to vibrant chemical transformations, our stylists deliver premium results with care.</p>
+      </div>
+
+      <div class="media-grid">
+        <article class="media-hero reveal">
+          <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1200&q=80" alt="Stylist working on client's hair" />
+          <div class="media-copy">
+            <h3>L'Oreal Professionnel Care</h3>
+            <p>We use industry-leading products to ensure your hair not only looks beautiful but remains structurally healthy.</p>
+          </div>
+        </article>
+
+        <div class="media-side">
+          <article class="media-card reveal">
+            <img src="https://images.unsplash.com/photo-1595044426077-d36d9236d54a?auto=format&fit=crop&w=800&q=80" alt="Creative haircuts" />
+            <div class="media-label">Creative Haircuts</div>
+          </article>
+          <article class="media-card reveal">
+            <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=800&q=80" alt="Spa and relaxation" />
+            <div class="media-label">Spa & Relaxation</div>
+          </article>
+          <article class="media-card reveal">
+            <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?auto=format&fit=crop&w=800&q=80" alt="Skin Care" />
+            <div class="media-label">Skin Care</div>
+          </article>
+          <article class="media-card reveal">
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=80" alt="Bridal makeup" />
+            <div class="media-label">Bridal Makeup</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="statement-grid">
+        <article class="statement-photo reveal">
+          <img src="https://images.unsplash.com/photo-1521590832167-7bfc17454f5e?auto=format&fit=crop&w=1200&q=80" alt="Professional hair care products and styling" />
+        </article>
+        <article class="statement-copy reveal">
+          <div class="eyebrow">Our Standard</div>
+          <h2 class="quote">Expert styling, <em>for everyone.</em></h2>
+          <p>
+            Ultimate Hair & Beauty is designed to be a comprehensive grooming destination for both men and women. 
+            By utilizing industry-leading brands like L'Oreal and Schwarzkopf, we guarantee every treatment is safe, highly effective, and transformative.
+          </p>
+          <div class="mini-points">
+            <div class="mini-point">
+              <strong>Hair Transformation</strong>
+              <span>Creative haircuts, basic trims, rebonding, straightening, and deep conditioning spas.</span>
+            </div>
+            <div class="mini-point">
+              <strong>Skin & Aesthetics</strong>
+              <span>Relaxing facials, signature gold facials, and advanced skin cleanups customized to your skin type.</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-head reveal">
+        <h2 class="section-title">Our Services, <span>refined for you.</span></h2>
+        <p class="section-note">Comprehensive care ranging from standard grooming routines to advanced chemical treatments.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card reveal">
+          <div class="service-icon">✦</div>
+          <h3>Hair Styling & Treatment</h3>
+          <p>Complete hair-focused care including L'Oreal rebonding, creative cuts, straightening, and Absolut Repair hair spas for a healthier, mirror-like finish.</p>
+          <div class="service-list">
+            <span class="chip">L'Oreal Rebonding</span>
+            <span class="chip">Creative Haircut</span>
+            <span class="chip">Hair Spa</span>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">✦</div>
+          <h3>Spa & Body Care</h3>
+          <p>Luxurious and comfortable spa services including signature manicures, pedicures, and relaxing head massages in a clean, inclusive environment.</p>
+          <div class="service-list">
+            <span class="chip">Spa Manicure</span>
+            <span class="chip">Head Massage</span>
+            <span class="chip">Grooming</span>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">✦</div>
+          <h3>Skin Care & Facials</h3>
+          <p>Result-driven aesthetic care including relaxing facials, gold facials, and deep cleanups performed meticulously by our trained estheticians.</p>
+          <div class="service-list">
+            <span class="chip">Relaxing Facials</span>
+            <span class="chip">Gold Facial</span>
+            <span class="chip">Skin Cleanup</span>
+          </div>
+        </article>
+
+        <article class="service-card reveal">
+          <div class="service-icon">✦</div>
+          <h3>Bridal & Makeup</h3>
+          <p>Professional makeup artistry for your most special occasions, ranging from basic party makeup to comprehensive, day-long bridal packages.</p>
+          <div class="service-list">
+            <span class="chip">Bridal Package</span>
+            <span class="chip">Party Makeup</span>
+            <span class="chip">Pre-bridal Care</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="section-head reveal">
+        <h2 class="section-title">Premium <span>Packages.</span></h2>
+        <p class="section-note">Our highest-rated, transformational treatments. We believe in transparent pricing and using only authentic, top-tier products for maximum impact.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card reveal">
+          <div class="price-header">
+            <h3 class="price-title">L'Oreal Rebonding</h3>
+            <span class="price-amount">From ₹3,999</span>
+          </div>
+          <p>Achieve silky, frizz-free, and perfectly straight hair that lasts. Includes a post-treatment wash and deep conditioning mask using authentic L'Oreal Professionnel products.</p>
+        </article>
+
+        <article class="price-card reveal">
+          <div class="price-header">
+            <h3 class="price-title">Advanced Keratin</h3>
+            <span class="price-amount">From ₹4,500</span>
+          </div>
+          <p>Restore your hair's natural protein. This intensive smoothing treatment eliminates frizz, cuts styling time in half, and adds incredible mirror-like shine.</p>
+        </article>
+
+        <article class="price-card reveal">
+          <div class="price-header">
+            <h3 class="price-title">Ultimate Bridal Package</h3>
+            <span class="price-amount">From ₹9,999</span>
+          </div>
+          <p>Complete styling for your special day. Includes high-definition or airbrush makeup, elaborate hair styling, draping, and a full pre-bridal skin consultation.</p>
+        </article>
+
+        <article class="price-card reveal">
+          <div class="price-header">
+            <h3 class="price-title">Luxury Spa Bundle</h3>
+            <span class="price-amount">From ₹2,499</span>
+          </div>
+          <p>Total relaxation from head to toe. Combines our signature Gold Facial with a deeply relaxing head massage, plus a spa manicure and pedicure.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="section-head reveal">
+        <h2 class="section-title">Experience the <span>Difference.</span></h2>
+        <p class="section-note">Slide to see a real hair transformation. We let our impeccable results do the talking.</p>
+      </div>
+
+      <div class="comparison-wrap">
+        <article class="comparison-card reveal">
+          <div class="comparison" id="comparison" aria-label="Automatic before and after comparison slider">
+            <img class="after" src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?auto=format&fit=crop&w=800&q=80" alt="After rebonding result" />
+            <img class="before" src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80" alt="Before rebonding result" />
+            <div class="comparison-line" aria-hidden="true"></div>
+            <div class="comparison-handle" aria-hidden="true"></div>
+            <div class="label-tag label-before">Before</div>
+            <div class="label-tag label-after">After</div>
+          </div>
+        </article>
+
+        <article class="comparison-copy reveal">
+          <div class="eyebrow">Transformation</div>
+          <h2 class="section-title">Result-led, <span>Flawlessly executed.</span></h2>
+          <p>
+            Whether it's a massive color correction or a smooth L'Oreal rebonding treatment, the results are always front and center.
+          </p>
+          <p>
+            Our dedicated stylists analyze your hair's unique texture before beginning any chemical process to ensure the integrity of your hair is protected while achieving your dream look.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="section-head reveal" style="align-items:center; text-align:center; justify-content:center; flex-direction:column; margin: 40px 0 30px;">
+        <div style="font-size: 3.8rem; font-weight: 800; color: var(--crimson); line-height:1;">4.9</div>
+        <div class="stars" style="font-size:1.6rem; margin-top:8px;">★★★★★</div>
+        <p class="section-note" style="margin:0;">Based on over 150+ glowing reviews on Google.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>"Absolutely loved my L'Oreal rebonding experience! The staff was incredibly professional and walked me through the entire process. My hair has never felt softer."</p>
+          <div class="review-author">— Anjali M.</div>
+        </article>
+
+        <article class="review-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>"Best unisex salon in Khardaha hands down. Got a creative haircut and a gold facial before a wedding and the results were stunning. Highly recommended!"</p>
+          <div class="review-author">— Rahul D.</div>
+        </article>
+
+        <article class="review-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>"I booked them for my bridal makeup and they did a flawless job. The products used were premium, and the makeup stayed perfect throughout the ceremony."</p>
+          <div class="review-author">— Sneha B.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="visit">
+      <div class="location-grid">
+        <article class="location-card reveal">
+          <div class="eyebrow">Visit the salon</div>
+          <h2 class="section-title">Local, premium and <span>easy to find.</span></h2>
+          <p>
+            Located conveniently in Khardaha on the Barrackpore Trunk Road, we bring luxury salon services closer to your home. 
+          </p>
+          <div class="social-row" style="margin-top:18px;">
+            <a class="social-link crimson" href="https://maps.google.com/?q=130,+Barrackpore+Trunk+Rd,+Jelepara,+Khardaha,+Kolkata,+West+Bengal+700117" target="_blank" rel="noopener">Get Directions on Map</a>
+          </div>
+          <div class="map-frame">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3680.957580790835!2d88.37452361114502!3d22.729864779294247!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f89bbd8b89e3a7%3A0xc3cf8e30b8054452!2sKhardaha%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1715270000000!5m2!1sen!2sin" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="ULTIMATE Hair & Beauty location map"></iframe>
+          </div>
+        </article>
+
+        <article class="contact-card reveal">
+          <div class="eyebrow">Fast contact</div>
+          <h2 class="section-title">Book your next <span>appointment.</span></h2>
+          <p>Call or message us on WhatsApp to secure your slot. We highly recommend booking in advance for chemical treatments and bridal packages.</p>
+          <div class="quick-actions">
+            <a class="action-call" href="tel:+918240052690">Call Now</a>
+            <a class="action-wa" href="https://wa.me/918240052690" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+          <div class="contact-list">
+            <div class="contact-line">
+              <strong>Address</strong>
+              130, Jelea Para More, Barrackpore Trunk Rd, Khardaha, Kolkata 700117
+            </div>
+            <div class="contact-line">
+              <strong>Phone</strong>
+              +91 82400 52690
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-card reveal">
+        <div class="footer-brand">
+          <div>
+            <div class="brand-name" style="font-size:1.6rem;color:var(--crimson-light);letter-spacing:.12em;">ULTIMATE</div>
+            <small>Hair & Beauty Unisex Salon · Khardaha</small>
+          </div>
+        </div>
+        <small>&copy; 2026 Ultimate Hair & Beauty. All rights reserved.</small>
+      </div>
+    </footer>
+  </main>
+
+  <div class="floating-dock" aria-label="Quick actions">
+    <a class="dock-btn call" href="tel:+918240052690">Call Us</a>
+    <a class="dock-btn wa" href="https://wa.me/918240052690" target="_blank" rel="noopener">WhatsApp Us</a>
+  </div>
+
+  <script>
+    const preloader = document.getElementById('preloader');
+    window.addEventListener('load', () => {
+      setTimeout(() => preloader.classList.add('hidden'), 1200);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('in');
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Automated Before/After Slider Logic
+    const comparison = document.getElementById('comparison');
+    let phase = 0;
+    function animateComparison(){
+      phase += 0.015;
+      const value = 52 + Math.sin(phase) * 22;
+      if(comparison) {
+        comparison.style.setProperty('--reveal', `${value}%`);
+      }
+      requestAnimationFrame(animateComparison);
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches === false) {
+      requestAnimationFrame(animateComparison);
+    }
+
+    // Mobile Menu Toggles
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    
+    const toggleMenu = () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      document.body.classList.toggle('menu-open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    };
+    if (menuToggle) {
+      menuToggle.addEventListener('click', toggleMenu);
+    }
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target === mobileMenu) toggleMenu();
+    });
+    mobileLinks.forEach(link => link.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('open')) toggleMenu();
+    }));
+  </script>
+</body>
+</html>
